@@ -1,17 +1,23 @@
-# drinkkyfyapp
+# Plantillas Móviles — Final (Flutter)
 
-A new Flutter project.
+Repositorio de referencia y práctica para el examen final de Aplicaciones para Dispositivos Móviles en Flutter (API REST + Drift SQLite CRUD + SharedPreferences + BLoC).
 
-## Getting Started
+## Documentos de Referencia
+- **[GUIA_FLUTTER.md](GUIA_FLUTTER.md):** Hoja de referencia copy-paste organizada por tipo de API (Sin BLoC y Con BLoC, 2 pantallas y 3 pantallas con Home).
+- **[ENUNCIADOS_PRACTICA.md](ENUNCIADOS_PRACTICA.md):** 4 enunciados de práctica con sus JSON respectivos.
 
-This project is a starting point for a Flutter application.
+## Casos y Carpetas de Solución
 
-A few resources to get you started if this is your first Flutter project:
+| Caso | Tipo de API | Carpeta Solución | Estado |
+| :--- | :--- | :--- | :--- |
+| **Caso 1** | API Objeto Simple (`Post`: `{id, userId, title, body}`) | [`plantilla/`](plantilla/) | Listo |
+| **Caso 2** | API Lista de Objetos con Imagen (`DrinkyfyApp` — CocktailDB) | [`drinkyfyapp/`](drinkyfyapp/) | Listo |
+| **Caso 3** | API Objeto con Arreglo Simple (`actors: [...]`) | *(Pendiente)* | Por practicar |
+| **Caso 4 (Sorpresa)** | API Objeto dentro de Objeto (`address: {street, city}`) | *(Pendiente)* | Por practicar |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Comandos Rápidos
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter clean
+```
