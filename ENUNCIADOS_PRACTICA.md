@@ -1,0 +1,120 @@
+# Enunciados de Práctica (4 Casos de API)
+
+Ejercicios estilo examen final (110 min cada uno) para practicar los 4 patrones de API cubiertos en [GUIA_FLUTTER.md](GUIA_FLUTTER.md).
+
+---
+
+## Enunciado 1 — API Objeto Simple (`TaskTrackerApp`)
+
+**Objetivo:** Desarrollar una app en Flutter que consulte tareas por ID, permita guardarlas en SQLite (Drift), editar su estado/título, eliminarlas y llevar el conteo total en `SharedPreferences`.
+
+**Endpoint real (activo):**
+`https://jsonplaceholder.typicode.com/todos/{id}` (ej: `https://jsonplaceholder.typicode.com/todos/1`)
+
+**JSON de respuesta:**
+```json
+{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}
+```
+
+**Requerimientos:**
+1. **Vista simple (2 pantallas)** con navegación por botón (o `BottomNavigationBar`):
+   - **Pantalla 1 (`QueryTodo`):** `TextField` para ingresar ID, botón **Buscar**, mostrar `id`, `userId`, `title` y `completed`, botón **Grabar** (guarda en SQLite y actualiza el contador en `SharedPreferences`) y botón **Ver Guardados**.
+   - **Pantalla 2 (`ListTodo`):** muestra los registros guardados en SQLite, el contador leído de `SharedPreferences` en el `AppBar`, botón **Editar** (modal para cambiar `title`) y botón **Eliminar** (borra y actualiza `SharedPreferences`).
+2. **Reto extra (1.2):** Reimplementar la consulta de `QueryTodo` usando **Patrón BLoC**.
+
+---
+
+## Enunciado 2 — API Lista de Objetos con Imagen (`DrinkyfyApp` / `MealFinderApp`)
+
+**Objetivo:** Desarrollar una app de 3 pantallas para buscar recetas de comida por nombre desde una API que devuelve una lista de objetos con imagen, guardarlas como favoritas en SQLite y gestionar el contador en `SharedPreferences`.
+
+**Endpoint real (activo):**
+`https://www.themealdb.com/api/json/v1/1/search.php?s={nombre}` (ej: `https://www.themealdb.com/api/json/v1/1/search.php?s=chicken`)
+
+**JSON de respuesta:**
+```json
+{
+  "meals": [
+    {
+      "idMeal": "52795",
+      "strMeal": "Chicken Handi",
+      "strCategory": "Chicken",
+      "strArea": "Indian",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg"
+    }
+  ]
+}
+```
+
+**Requerimientos:**
+1. **Pantalla `HomeView`:** imagen de branding + `BottomNavigationBar` (o 2 botones) hacia **Search Meals** y **Favorite Meals**.
+2. **Pantalla `SearchMeals`:** `TextField` + botón **Buscar** → lista de resultados mostrando imagen (`strMealThumb`), `strMeal`, `strCategory`, `strArea` y un ícono para guardar en SQLite + actualizar `SharedPreferences`.
+3. **Pantalla `FavoriteMeals`:** muestra los favoritos en `Card` con su imagen, opción de **Editar** categoría, opción de **Eliminar** y el total de `SharedPreferences` al final de la lista.
+4. **Reto extra (2.2):** Conectar `SearchMeals` con **Patrón BLoC** (`MealLoaded(List<Meal> meals)`).
+
+---
+
+## Enunciado 3 — API Objeto con Arreglo Simple (`BookDetailApp`)
+
+**Objetivo:** Desarrollar una app que consulte un libro (o personaje) cuyo JSON contiene un arreglo simple de strings dentro del objeto, muestre la lista de elementos del arreglo y la persista en SQLite como texto unido (`join(', ')`).
+
+**Endpoint real (activo):**
+`https://openlibrary.org/works/OL45804W.json` (o usa el JSON de ejemplo abajo con un mock / endpoint propio)
+
+**JSON de ejemplo:**
+```json
+{
+  "id": 101,
+  "title": "Inception",
+  "director": "Christopher Nolan",
+  "actors": [
+    "Leonardo DiCaprio",
+    "Joseph Gordon-Levitt",
+    "Elliot Page"
+  ]
+}
+```
+
+**Requerimientos:**
+1. **Pantalla `QueryMovie`:** buscar por ID, mostrar `title`, `director` y listar cada elemento del arreglo `actors`. Botón **Grabar** que guarda `actors.join(', ')` en SQLite y actualiza el contador en `SharedPreferences`.
+2. **Pantalla `ListMovie`:** listar las películas guardadas mostrando sus actores, permitir **Editar** los actores mediante `AlertDialog`, **Eliminar** y mostrar el contador de `SharedPreferences`.
+3. **Opcional:** Agregar `HomeView` con 2 botones y/o aplicar **Patrón BLoC**.
+
+---
+
+## Enunciado 4 (Sorpresa) — API Objeto dentro de Objeto (`UserDirectoryApp`)
+
+**Objetivo:** Desarrollar una app que consuma un usuario cuyo JSON tiene objetos anidados (`address` y `company`), muestre sus datos internos en pantalla y los guarde aplanados en una tabla SQLite con Drift.
+
+**Endpoint real (activo):**
+`https://jsonplaceholder.typicode.com/users/{id}` (ej: `https://jsonplaceholder.typicode.com/users/1`)
+
+**JSON de respuesta:**
+```json
+{
+  "id": 1,
+  "name": "Leanne Graham",
+  "username": "Bret",
+  "email": "Sincere@april.biz",
+  "address": {
+    "street": "Kulas Light",
+    "suite": "Apt. 556",
+    "city": "Gwenborough",
+    "zipcode": "92998-3874"
+  },
+  "company": {
+    "name": "Romaguera-Crona"
+  }
+}
+```
+
+**Requerimientos:**
+1. **Modelo:** crear `Address` (con `street`, `city`) y `User` (con `id`, `name`, `email`, `address`).
+2. **Pantalla `QueryUser`:** `TextField` para ID (1–10), botón **Consultar**, mostrar `name`, `email`, `address.street`, `address.city`, botón **Grabar** (guarda en Drift aplanando `street` y `city` + actualiza `SharedPreferences`).
+3. **Pantalla `ListUser`:** lista de usuarios guardados con su dirección completa, botón **Editar** ciudad (modal), botón **Eliminar** y total de `SharedPreferences`.
+4. **Reto extra (4.2):** Implementar `HomeView` (3 pantallas) + **Patrón BLoC** para la consulta.
