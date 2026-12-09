@@ -11,7 +11,7 @@ Repositorio de referencia y práctica para el examen final de Aplicaciones para 
 | Caso | Tipo de API | Carpeta Solución | Estado |
 | :--- | :--- | :--- | :--- |
 | **Caso 1** | API Objeto Simple (`Post`: `{id, userId, title, body}`) | [`plantilla/`](plantilla/) | Listo |
-| **Caso 2** | API Lista de Objetos con Imagen (`DrinkyfyApp` — CocktailDB) | [`drinkyfyapp/`](drinkyfyapp/) | Listo |
+| **Caso 2** | API Lista de Objetos con Imagen (`DrinkyfyApp` / `MealFinderApp`) | [`drinkyfyapp/`](drinkyfyapp/), [`mealfinder/`](mealfinder/) | Listo |
 | **Caso 3** | API Objeto con Arreglo Simple (`actors: [...]`) | *(Pendiente)* | Por practicar |
 | **Caso 4 (Sorpresa)** | API Objeto dentro de Objeto (`address: {street, city}`) | *(Pendiente)* | Por practicar |
 

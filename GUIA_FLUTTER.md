@@ -360,7 +360,9 @@ class _QueryPostState extends State<QueryPost> {
                 TextField(controller: txtId, decoration: const InputDecoration(hintText: 'Ingrese Id')),
                 const SizedBox(height: 12),
                 ElevatedButton(
-                  onPressed: () => setState(() => _futurePost = Service.queryPost(txtId.text)),
+                  onPressed: () => setState(() {
+                    _futurePost = Service.queryPost(txtId.text);
+                  }),
                   child: const Text('Consultar'),
                 ),
                 const SizedBox(height: 16),
@@ -958,7 +960,9 @@ class _SearchViewState extends State<SearchView> {
               children: [
                 Expanded(child: TextField(controller: txtQuery, decoration: const InputDecoration(hintText: 'Buscar'))),
                 ElevatedButton(
-                  onPressed: () => setState(() => _futureItems = Service.searchItems(txtQuery.text.trim())),
+                  onPressed: () => setState(() {
+                    _futureItems = Service.searchItems(txtQuery.text.trim());
+                  }),
                   child: const Text('Buscar'),
                 ),
               ],
@@ -1450,7 +1454,9 @@ class _QueryMovieState extends State<QueryMovie> {
                 TextField(controller: txtId, decoration: const InputDecoration(hintText: 'Ingrese Id')),
                 const SizedBox(height: 10),
                 ElevatedButton(
-                  onPressed: () => setState(() => _futureMovie = Service.queryMovie(txtId.text)),
+                  onPressed: () => setState(() {
+                    _futureMovie = Service.queryMovie(txtId.text);
+                  }),
                   child: const Text('Consultar'),
                 ),
                 const SizedBox(height: 16),
@@ -1773,7 +1779,9 @@ class _QueryUserState extends State<QueryUser> {
                 TextField(controller: txtId, decoration: const InputDecoration(hintText: 'Ingrese Id (1-10)')),
                 const SizedBox(height: 10),
                 ElevatedButton(
-                  onPressed: () => setState(() => _futureUser = Service.queryUser(txtId.text)),
+                  onPressed: () => setState(() {
+                    _futureUser = Service.queryUser(txtId.text);
+                  }),
                   child: const Text('Consultar'),
                 ),
                 const SizedBox(height: 16),
