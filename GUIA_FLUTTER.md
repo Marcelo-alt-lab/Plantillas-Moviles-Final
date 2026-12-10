@@ -4,18 +4,32 @@ Código completo, simple y sin anidaciones innecesarias. Organizado por el tipo 
 
 ## Índice
 - [Base Común (Carpetas, `pubspec.yaml`, `build_runner`, `Preferences`)](#base-común)
-- [Caso 1: API Objeto Simple (`{id, title, body}`)](#caso-1-api-objeto-simple)
-  - [1.1 Sin BLoC (Modelo, Service, DB, 2 Pantallas + Home)](#11-sin-bloc-objeto-simple)
-  - [1.2 Con BLoC](#12-con-bloc-objeto-simple)
-- [Caso 2: API Lista de Objetos (`{"drinks": [ {...} ]}` con Imagen)](#caso-2-api-lista-de-objetos)
-  - [2.1 Sin BLoC (Modelo, Service, DB, 2 Pantallas + Home)](#21-sin-bloc-lista-de-objetos)
-  - [2.2 Con BLoC](#22-con-bloc-lista-de-objetos)
-- [Caso 3: API Objeto con Arreglo Simple (`{name, actors: [...]}`)](#caso-3-api-objeto-con-arreglo-simple)
-  - [3.1 Sin BLoC (Modelo, Service, DB, 2 Pantallas + Home)](#31-sin-bloc-objeto-con-arreglo)
-  - [3.2 Con BLoC](#32-con-bloc-objeto-con-arreglo)
-- [Caso 4 (Sorpresa): API Objeto dentro de Objeto (`{name, address: {city, street}}`)](#caso-4-sorpresa-api-objeto-dentro-de-objeto)
-  - [4.1 Sin BLoC (Modelo, Service, DB, 2 Pantallas + Home)](#41-sin-bloc-objeto-anidado)
-  - [4.2 Con BLoC](#42-con-bloc-objeto-anidado)
+- **BLOQUE A — Búsqueda + Guardar + Lista (Casos 1 al 4)**
+  - [Caso 1: API Objeto Simple (`{id, title, body}`)](#caso-1-api-objeto-simple)
+    - [1.1 Sin BLoC](#11-sin-bloc-objeto-simple) ([1.1.1 — 2 Pantallas](#111-2-pantallas-caso-1) | [1.1.2 — 3 Pantallas con Home](#112-3-pantallas-con-home-caso-1))
+    - [1.2 Con BLoC](#12-con-bloc-objeto-simple) ([1.2.1 / 1.2.2](#12-con-bloc-objeto-simple))
+  - [Caso 2: API Lista de Objetos (`{"drinks": [...]}` con Imagen)](#caso-2-api-lista-de-objetos)
+    - [2.1 Sin BLoC](#21-sin-bloc-lista-de-objetos) ([2.1.1 — 2 Pantallas](#211-2-pantallas-caso-2) | [2.1.2 — 3 Pantallas con Home](#212-3-pantallas-con-home-caso-2))
+    - [2.2 Con BLoC](#22-con-bloc-lista-de-objetos) ([2.2.1 / 2.2.2](#22-con-bloc-lista-de-objetos))
+  - [Caso 3: API Objeto con Arreglo Simple (`{name, actors: [...]}`)](#caso-3-api-objeto-con-arreglo-simple)
+    - [3.1 Sin BLoC](#31-sin-bloc-objeto-con-arreglo) ([3.1.1 — 2 Pantallas](#311-2-pantallas-caso-3) | [3.1.2 — 3 Pantallas con Home](#312-3-pantallas-con-home-caso-3))
+    - [3.2 Con BLoC](#32-con-bloc-objeto-con-arreglo)
+  - [Caso 4 (Sorpresa): API Objeto dentro de Objeto (`{name, address: {street, city}}`)](#caso-4-sorpresa-api-objeto-dentro-de-objeto)
+    - [4.1 Sin BLoC](#41-sin-bloc-objeto-anidado) ([4.1.1 — 2 Pantallas](#411-2-pantallas-caso-4) | [4.1.2 — 3 Pantallas con Home](#412-3-pantallas-con-home-caso-4))
+    - [4.2 Con BLoC](#42-con-bloc-objeto-anidado)
+- **BLOQUE B — Catálogo Directo + Detalle + Carrito con Cantidad y Total (Casos 5 al 8, estilo NetStore)**
+  - [Caso 5: Catálogo + Detalle + Carrito — API Objetos Planos](#caso-5-catálogo--detalle--carrito--api-objetos-planos)
+    - [5.1 Sin BLoC](#51-sin-bloc-catálogo-plano) ([5.1.1 — 2 Pestañas + Detalle](#511-2-pestañas--detalle-caso-5) | [5.1.2 — Con Home](#512-con-home-caso-5))
+    - [5.2 Con BLoC](#52-con-bloc-catálogo-plano)
+  - [Caso 6: Catálogo + Detalle + Carrito — API Lista Envuelta (`{"products": [...]}`)](#caso-6-catálogo--detalle--carrito--api-lista-envuelta)
+    - [6.1 Sin BLoC](#61-sin-bloc-lista-envuelta) ([6.1.1 — 2 Pestañas + Detalle](#611-2-pestañas--detalle-caso-6) | [6.1.2 — Con Home](#612-con-home-caso-6))
+    - [6.2 Con BLoC](#62-con-bloc-lista-envuelta)
+  - [Caso 7: Catálogo + Detalle + Carrito — API con Arreglo Simple (`tags: [...]`)](#caso-7-catálogo--detalle--carrito--api-con-arreglo-simple)
+    - [7.1 Sin BLoC](#71-sin-bloc-catálogo-con-arreglo) ([7.1.1 — 2 Pestañas + Detalle](#711-2-pestañas--detalle-caso-7) | [7.1.2 — Con Home](#712-con-home-caso-7))
+    - [7.2 Con BLoC](#72-con-bloc-catálogo-con-arreglo)
+  - [Caso 8 (NetStore / Sorpresa): Catálogo + Detalle + Carrito — API Objeto Anidado (`rating: {rate, count}`)](#caso-8-netstore--sorpresa-catálogo--detalle--carrito--api-objeto-anidado)
+    - [8.1 Sin BLoC](#81-sin-bloc-netstore) ([8.1.1 — 2 Pestañas + Detalle](#811-2-pestañas--detalle-caso-8) | [8.1.2 — Con Home](#812-con-home-caso-8))
+    - [8.2 Con BLoC](#82-con-bloc-netstore)
 - [Opcionales / Notas de Estudio](#opcionales--notas-de-estudio)
 
 ---
@@ -171,7 +185,8 @@ class AppDatabase extends _$AppDatabase {
 }
 ```
 
-#### `lib/main.dart` (Vista Simple 2 pantallas + BottomBar opcional + Opción Home)
+#### 1.1.1 — 2 Pantallas (Caso 1)
+##### `lib/main.dart` (2 pantallas + BottomBar opcional)
 ```dart
 import 'package:flutter/material.dart';
 import 'views/QueryPost.dart';
@@ -222,7 +237,10 @@ class _MainTabsState extends State<MainTabs> {
 // --- Aquí termina el BottomNavigationBar (2 pantallas) ---
 ```
 
-#### `lib/views/HomeView.dart` (Opcional — 3 pantallas)
+#### 1.1.2 — 3 Pantallas con Home (Caso 1)
+En `main.dart`, cambia `home: const QueryPost()` por `home: const HomeView()`.
+
+##### `lib/views/HomeView.dart` (3 pantallas)
 ```dart
 import 'package:flutter/material.dart';
 import 'QueryPost.dart';
@@ -776,7 +794,8 @@ class AppDatabase extends _$AppDatabase {
 }
 ```
 
-#### `lib/main.dart` (2 pantallas Simple / BottomBar / 3 pantallas Home)
+#### 2.1.1 — 2 Pantallas (Caso 2)
+##### `lib/main.dart` (2 pantallas Simple / BottomBar)
 ```dart
 import 'package:flutter/material.dart';
 import 'views/HomeView.dart';
@@ -827,7 +846,10 @@ class _MainTabsState extends State<MainTabs> {
 // --- Aquí termina el BottomNavigationBar (2 pantallas) ---
 ```
 
-#### `lib/views/HomeView.dart` (3 pantallas)
+#### 2.1.2 — 3 Pantallas con Home (Caso 2)
+En `main.dart`, usa `home: const HomeView()`.
+
+##### `lib/views/HomeView.dart` (3 pantallas)
 ```dart
 import 'package:flutter/material.dart';
 import 'SearchView.dart';
@@ -1381,7 +1403,8 @@ class AppDatabase extends _$AppDatabase {
 }
 ```
 
-#### `lib/main.dart` (Vista Simple 2 pantallas + BottomBar opcional + Opción Home)
+#### 3.1.1 — 2 Pantallas (Caso 3)
+##### `lib/main.dart` (2 pantallas + BottomBar opcional)
 ```dart
 import 'package:flutter/material.dart';
 import 'views/QueryMovie.dart';
@@ -1432,7 +1455,10 @@ class _MainTabsState extends State<MainTabs> {
 // --- Aquí termina el BottomNavigationBar (2 pantallas) ---
 ```
 
-#### `lib/views/HomeView.dart` (3 pantallas)
+#### 3.1.2 — 3 Pantallas con Home (Caso 3)
+En `main.dart`, usa `home: const HomeView()`.
+
+##### `lib/views/HomeView.dart` (3 pantallas)
 ```dart
 import 'package:flutter/material.dart';
 import 'QueryMovie.dart';
@@ -1820,7 +1846,8 @@ class AppDatabase extends _$AppDatabase {
 }
 ```
 
-#### `lib/main.dart` (Vista Simple 2 pantallas + BottomBar opcional + Opción Home)
+#### 4.1.1 — 2 Pantallas (Caso 4)
+##### `lib/main.dart` (2 pantallas + BottomBar opcional)
 ```dart
 import 'package:flutter/material.dart';
 import 'views/QueryUser.dart';
@@ -1871,7 +1898,10 @@ class _MainTabsState extends State<MainTabs> {
 // --- Aquí termina el BottomNavigationBar (2 pantallas) ---
 ```
 
-#### `lib/views/HomeView.dart` (3 pantallas)
+#### 4.1.2 — 3 Pantallas con Home (Caso 4)
+En `main.dart`, usa `home: const HomeView()`.
+
+##### `lib/views/HomeView.dart` (3 pantallas)
 ```dart
 import 'package:flutter/material.dart';
 import 'QueryUser.dart';
@@ -2143,6 +2173,1124 @@ class _ListUserState extends State<ListUser> {
 ### 4.2 Con BLoC (Objeto Anidado)
 
 El patrón BLoC es idéntico al **1.2**, solo cambia `Post` → `User` y en el `BlocBuilder` se accede a `user.address.street` y `user.address.city`.
+
+---
+
+## Caso 5: Catálogo + Detalle + Carrito — API Objetos Planos
+
+**Flujo NetStore (sin buscador):** Carga directa de catálogo desde API → al tocar un producto abre `DetailView` → botón **Agregar al carrito** (incrementa `quantity` si ya existe) → pestaña **Carrito** muestra imagen, nombre, precio, cantidad, eliminar y **Total a pagar** al final.
+
+**JSON ejemplo (lista directa de objetos planos):**
+```json
+[
+  { "id": 1, "title": "Mochila", "price": 109.95, "description": "Detalle...", "category": "ropa", "image": "https://..." }
+]
+```
+
+### 5.1 Sin BLoC (Catálogo Plano)
+
+#### `lib/api/Product.dart`
+```dart
+class Product {
+  final int id;
+  final String title;
+  final double price;
+  final String description;
+  final String category;
+  final String image;
+
+  Product({
+    required this.id,
+    required this.title,
+    required this.price,
+    required this.description,
+    required this.category,
+    required this.image,
+  });
+
+  factory Product.fromJson(Map<String, dynamic> json) {
+    return Product(
+      id: int.tryParse(json['id'].toString()) ?? 0,
+      title: json['title'] ?? '',
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
+      description: json['description'] ?? '',
+      category: json['category'] ?? '',
+      image: json['image'] ?? '',
+    );
+  }
+}
+```
+
+#### `lib/api/Service.dart`
+```dart
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'Product.dart';
+
+class Service {
+  static String URL_BASE = "https://fakestoreapi.com/products";
+
+  static Future<List<Product>> getProducts() async {
+    final response = await http.get(Uri.parse(URL_BASE));
+    if (response.statusCode == 200) {
+      final List list = json.decode(response.body);
+      return list.map((e) => Product.fromJson(e)).toList();
+    }
+    throw Exception("Error en conexion");
+  }
+}
+```
+
+#### `lib/database/database.dart` (Con incremento de cantidad si ya existe)
+```dart
+import 'dart:io';
+import 'package:drift/drift.dart';
+import 'package:path/path.dart' as p;
+import 'package:drift/native.dart';
+import 'package:path_provider/path_provider.dart';
+
+part 'database.g.dart';
+
+class CartTable extends Table {
+  IntColumn get id => integer().named('id')();
+  TextColumn get title => text().named('title')();
+  RealColumn get price => real().named('price')();
+  TextColumn get image => text().named('image')();
+  IntColumn get quantity => integer().named('quantity')();
+}
+
+LazyDatabase abrirConexion() {
+  return LazyDatabase(() async {
+    final dbFolder = await getApplicationDocumentsDirectory();
+    final file = File(p.join(dbFolder.path, 'dbCart.db.sqlite'));
+    return NativeDatabase(file);
+  });
+}
+
+@DriftDatabase(tables: [CartTable])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase(NativeDatabase nativeDatabase) : super(abrirConexion());
+
+  @override
+  int get schemaVersion => 1;
+
+  Future<List<CartTableData>> getCart() => select(cartTable).get();
+
+  Future<void> addOrIncrement(CartTableCompanion item, int id) async {
+    final existing = await (select(cartTable)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (existing != null) {
+      await (update(cartTable)..where((t) => t.id.equals(id)))
+          .write(CartTableCompanion(quantity: Value(existing.quantity + 1)));
+    } else {
+      await into(cartTable).insert(item);
+    }
+  }
+
+  Future<int> deleteFromCart(int id) =>
+      (delete(cartTable)..where((t) => t.id.equals(id))).go();
+}
+```
+
+#### 5.1.1 — 2 Pestañas + Detalle (Caso 5)
+##### `lib/main.dart`
+```dart
+import 'package:flutter/material.dart';
+import 'views/CatalogView.dart';
+import 'views/CartView.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: MainTabs(),
+    );
+  }
+}
+
+// --- Aquí empieza el BottomNavigationBar (2 pestañas: Productos / Carrito) ---
+class MainTabs extends StatefulWidget {
+  const MainTabs({super.key});
+
+  @override
+  State<MainTabs> createState() => _MainTabsState();
+}
+
+class _MainTabsState extends State<MainTabs> {
+  int _index = 0;
+  final _pantallas = const [CatalogView(), CartView()];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pantallas[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.store), label: 'Productos'),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Carrito'),
+        ],
+      ),
+    );
+  }
+}
+// --- Aquí termina el BottomNavigationBar ---
+```
+
+#### 5.1.2 — Con Home (Caso 5)
+En `main.dart`, cambia `home: const MainTabs()` por `home: const HomeView()`.
+
+##### `lib/views/HomeView.dart`
+```dart
+import 'package:flutter/material.dart';
+import 'CatalogView.dart';
+import 'CartView.dart';
+
+class HomeView extends StatefulWidget {
+  const HomeView({super.key});
+
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  int _index = 0;
+
+  Widget _homeBody() {
+    return Scaffold(
+      appBar: AppBar(title: const Text('NetStore')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.network('https://picsum.photos/300/180', height: 180),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CatalogView())),
+              child: const Text('Productos'),
+            ),
+            const SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartView())),
+              child: const Text('Carrito'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pantallas = [_homeBody(), const CatalogView(), const CartView()];
+    return Scaffold(
+      body: pantallas[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.store), label: 'Productos'),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Carrito'),
+        ],
+      ),
+    );
+  }
+}
+```
+
+#### `lib/views/CatalogView.dart`
+```dart
+import 'package:flutter/material.dart';
+import '../api/Product.dart';
+import '../api/Service.dart';
+import 'DetailView.dart';
+
+class CatalogView extends StatefulWidget {
+  const CatalogView({super.key});
+
+  @override
+  State<CatalogView> createState() => _CatalogViewState();
+}
+
+class _CatalogViewState extends State<CatalogView> {
+  late Future<List<Product>> _futureProducts;
+
+  @override
+  void initState() {
+    super.initState();
+    _futureProducts = Service.getProducts();
+  }
+
+  Widget _buildProduct(Product p) {
+    return Card(
+      child: ListTile(
+        leading: Image.network(p.image, width: 55, height: 55, fit: BoxFit.cover),
+        title: Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        subtitle: Text('\$${p.price.toStringAsFixed(2)}'),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => DetailView(product: p)),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Productos')),
+      body: FutureBuilder<List<Product>>(
+        future: _futureProducts,
+        builder: (context, snap) {
+          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+          final items = snap.data!;
+          return ListView.builder(
+            itemCount: items.length,
+            itemBuilder: (_, i) => _buildProduct(items[i]),
+          );
+        },
+      ),
+    );
+  }
+}
+```
+
+#### `lib/views/DetailView.dart`
+```dart
+import 'package:flutter/material.dart';
+import 'package:drift/native.dart';
+import 'package:drift/drift.dart' as dr;
+import '../api/Product.dart';
+import '../database/database.dart';
+import '../pref/preferences.dart';
+
+class DetailView extends StatefulWidget {
+  final Product product;
+  const DetailView({super.key, required this.product});
+
+  @override
+  State<DetailView> createState() => _DetailViewState();
+}
+
+class _DetailViewState extends State<DetailView> {
+  final db = AppDatabase(NativeDatabase.memory());
+
+  Future<void> _agregarAlCarrito() async {
+    final p = widget.product;
+    await db.addOrIncrement(
+      CartTableCompanion(
+        id: dr.Value(p.id),
+        title: dr.Value(p.title),
+        price: dr.Value(p.price),
+        image: dr.Value(p.image),
+        quantity: const dr.Value(1),
+      ),
+      p.id,
+    );
+    final cart = await db.getCart();
+    await Preferences.saveTotalItems(cart.length);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Agregado al carrito')),
+    );
+  }
+
+  @override
+  void dispose() {
+    db.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.product;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Detalle')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(child: Image.network(p.image, height: 180)),
+            const SizedBox(height: 16),
+            Text(p.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text('Precio: \$${p.price.toStringAsFixed(2)}'),
+            Text('Categoría: ${p.category}'),
+            const SizedBox(height: 10),
+            Text(p.description),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: _agregarAlCarrito,
+              child: const Text('Agregar al carrito'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+#### `lib/views/CartView.dart`
+```dart
+import 'package:flutter/material.dart';
+import 'package:drift/native.dart';
+import '../database/database.dart';
+import '../pref/preferences.dart';
+
+class CartView extends StatefulWidget {
+  const CartView({super.key});
+
+  @override
+  State<CartView> createState() => _CartViewState();
+}
+
+class _CartViewState extends State<CartView> {
+  final db = AppDatabase(NativeDatabase.memory());
+
+  Future<void> _eliminar(int id) async {
+    await db.deleteFromCart(id);
+    final cart = await db.getCart();
+    await Preferences.saveTotalItems(cart.length);
+    if (mounted) setState(() {});
+  }
+
+  Widget _buildCartItem(CartTableData item) {
+    return Card(
+      child: ListTile(
+        leading: Image.network(item.image, width: 55, height: 55, fit: BoxFit.cover),
+        title: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        subtitle: Text('\$${item.price.toStringAsFixed(2)}  |  Cant: ${item.quantity}'),
+        trailing: IconButton(
+          icon: const Icon(Icons.delete, color: Colors.red),
+          onPressed: () => _eliminar(item.id),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    db.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Carrito')),
+      body: FutureBuilder<List<CartTableData>>(
+        future: db.getCart(),
+        builder: (context, snap) {
+          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+          final list = snap.data!;
+          final totalPagar = list.fold<double>(0.0, (sum, e) => sum + (e.price * e.quantity));
+          return Column(
+            children: [
+              Expanded(
+                child: ListView.builder(
+                  itemCount: list.length,
+                  itemBuilder: (_, i) => _buildCartItem(list[i]),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  'Total a pagar: \$${totalPagar.toStringAsFixed(2)}',
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+```
+
+### 5.2 Con BLoC (Catálogo Plano)
+
+#### `lib/bloc/product_event.dart`
+```dart
+abstract class ProductEvent {}
+class LoadProductsEvent extends ProductEvent {}
+```
+
+#### `lib/bloc/product_state.dart`
+```dart
+import '../api/Product.dart';
+
+abstract class ProductState {}
+class ProductInitial extends ProductState {}
+class ProductLoading extends ProductState {}
+class ProductLoaded extends ProductState {
+  final List<Product> products;
+  ProductLoaded(this.products);
+}
+class ProductError extends ProductState {
+  final String mensaje;
+  ProductError(this.mensaje);
+}
+```
+
+#### `lib/bloc/product_bloc.dart`
+```dart
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../api/Service.dart';
+import 'product_event.dart';
+import 'product_state.dart';
+
+class ProductBloc extends Bloc<ProductEvent, ProductState> {
+  ProductBloc() : super(ProductInitial()) {
+    on<LoadProductsEvent>((event, emit) async {
+      emit(ProductLoading());
+      try {
+        final products = await Service.getProducts();
+        emit(ProductLoaded(products));
+      } catch (e) {
+        emit(ProductError(e.toString()));
+      }
+    });
+  }
+}
+```
+
+#### `lib/main.dart` (Con BLoC — 5.2.1 `MainTabs()` / 5.2.2 `HomeView()`)
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'bloc/product_bloc.dart';
+import 'bloc/product_event.dart';
+import 'views/CatalogView.dart';
+import 'views/CartView.dart';
+import 'views/HomeView.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // --- Aquí empieza el BlocProvider ---
+    return BlocProvider(
+      create: (_) => ProductBloc()..add(LoadProductsEvent()),
+      child: const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        home: MainTabs(), // Cambiar a HomeView() para 5.2.2 (con Home)
+      ),
+    );
+    // --- Aquí termina el BlocProvider ---
+  }
+}
+
+class MainTabs extends StatefulWidget {
+  const MainTabs({super.key});
+
+  @override
+  State<MainTabs> createState() => _MainTabsState();
+}
+
+class _MainTabsState extends State<MainTabs> {
+  int _index = 0;
+  final _pantallas = const [CatalogView(), CartView()];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pantallas[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.store), label: 'Productos'),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Carrito'),
+        ],
+      ),
+    );
+  }
+}
+```
+
+#### `lib/views/CatalogView.dart` (Con BLoC)
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../api/Product.dart';
+import '../bloc/product_bloc.dart';
+import '../bloc/product_state.dart';
+import 'DetailView.dart';
+
+class CatalogView extends StatelessWidget {
+  const CatalogView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Productos BLoC')),
+      // --- Aquí empieza el BlocBuilder ---
+      body: BlocBuilder<ProductBloc, ProductState>(
+        builder: (context, state) {
+          if (state is ProductLoading) return const Center(child: CircularProgressIndicator());
+          if (state is ProductError) return Center(child: Text(state.mensaje));
+          if (state is ProductLoaded) {
+            return ListView.builder(
+              itemCount: state.products.length,
+              itemBuilder: (_, i) {
+                final Product p = state.products[i];
+                return Card(
+                  child: ListTile(
+                    leading: Image.network(p.image, width: 55, height: 55, fit: BoxFit.cover),
+                    title: Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    subtitle: Text('\$${p.price.toStringAsFixed(2)}'),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => DetailView(product: p)),
+                    ),
+                  ),
+                );
+              },
+            );
+          }
+          return const SizedBox.shrink();
+        },
+      ),
+      // --- Aquí termina el BlocBuilder ---
+    );
+  }
+}
+```
+
+---
+
+## Caso 6: Catálogo + Detalle + Carrito — API Lista Envuelta
+
+**JSON ejemplo (tipo `https://dummyjson.com/products`):**
+```json
+{
+  "products": [
+    { "id": 1, "title": "Essence Mascara", "price": 9.99, "description": "...", "category": "beauty", "thumbnail": "https://..." }
+  ]
+}
+```
+
+### 6.1 Sin BLoC (Lista Envuelta)
+
+#### `lib/api/Product.dart`
+```dart
+class Product {
+  final int id;
+  final String title;
+  final double price;
+  final String description;
+  final String category;
+  final String image;
+
+  Product({
+    required this.id,
+    required this.title,
+    required this.price,
+    required this.description,
+    required this.category,
+    required this.image,
+  });
+
+  factory Product.fromJson(Map<String, dynamic> json) {
+    return Product(
+      id: int.tryParse(json['id'].toString()) ?? 0,
+      title: json['title'] ?? '',
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
+      description: json['description'] ?? '',
+      category: json['category'] ?? '',
+      image: json['thumbnail'] ?? '',
+    );
+  }
+}
+```
+
+#### `lib/api/Service.dart`
+```dart
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'Product.dart';
+
+class Service {
+  static String URL_BASE = "https://dummyjson.com/products";
+
+  static Future<List<Product>> getProducts() async {
+    final response = await http.get(Uri.parse(URL_BASE));
+    if (response.statusCode == 200) {
+      final decoded = json.decode(response.body);
+      final List list = decoded['products'] ?? [];
+      return list.map((e) => Product.fromJson(e)).toList();
+    }
+    throw Exception("Error en conexion");
+  }
+}
+```
+
+#### 6.1.1 — 2 Pestañas + Detalle (Caso 6)
+`lib/database/database.dart`, `lib/main.dart`, `lib/views/CatalogView.dart`, `lib/views/DetailView.dart` y `lib/views/CartView.dart` son **idénticos al Caso 5.1.1**.
+
+#### 6.1.2 — Con Home (Caso 6)
+`lib/views/HomeView.dart` es **idéntico al Caso 5.1.2** (y `home: const HomeView()` en `main.dart`).
+
+### 6.2 Con BLoC (Lista Envuelta)
+Los 3 archivos de `lib/bloc/`, `main.dart` (`6.2.1` con `MainTabs()` / `6.2.2` con `HomeView()`) y `CatalogView.dart` son **idénticos al Caso 5.2**.
+
+---
+
+## Caso 7: Catálogo + Detalle + Carrito — API con Arreglo Simple
+
+**JSON ejemplo (`https://dummyjson.com/products` con `tags: [...]`):**
+```json
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Essence Mascara",
+      "price": 9.99,
+      "description": "...",
+      "category": "beauty",
+      "thumbnail": "https://...",
+      "tags": ["beauty", "mascara"]
+    }
+  ]
+}
+```
+
+### 7.1 Sin BLoC (Catálogo con Arreglo)
+
+#### `lib/api/Product.dart`
+```dart
+class Product {
+  final int id;
+  final String title;
+  final double price;
+  final String description;
+  final String category;
+  final String image;
+  final List<String> tags;
+
+  Product({
+    required this.id,
+    required this.title,
+    required this.price,
+    required this.description,
+    required this.category,
+    required this.image,
+    required this.tags,
+  });
+
+  factory Product.fromJson(Map<String, dynamic> json) {
+    return Product(
+      id: int.tryParse(json['id'].toString()) ?? 0,
+      title: json['title'] ?? '',
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
+      description: json['description'] ?? '',
+      category: json['category'] ?? '',
+      image: json['thumbnail'] ?? '',
+      tags: List<String>.from(json['tags'] ?? []),
+    );
+  }
+}
+```
+
+#### `lib/api/Service.dart`
+```dart
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'Product.dart';
+
+class Service {
+  static String URL_BASE = "https://dummyjson.com/products";
+
+  static Future<List<Product>> getProducts() async {
+    final response = await http.get(Uri.parse(URL_BASE));
+    if (response.statusCode == 200) {
+      final decoded = json.decode(response.body);
+      final List list = decoded['products'] ?? [];
+      return list.map((e) => Product.fromJson(e)).toList();
+    }
+    throw Exception("Error en conexion");
+  }
+}
+```
+
+#### `lib/database/database.dart`
+```dart
+import 'dart:io';
+import 'package:drift/drift.dart';
+import 'package:path/path.dart' as p;
+import 'package:drift/native.dart';
+import 'package:path_provider/path_provider.dart';
+
+part 'database.g.dart';
+
+class CartTable extends Table {
+  IntColumn get id => integer().named('id')();
+  TextColumn get title => text().named('title')();
+  RealColumn get price => real().named('price')();
+  TextColumn get image => text().named('image')();
+  TextColumn get tags => text().named('tags')(); // Guardado como "beauty, mascara"
+  IntColumn get quantity => integer().named('quantity')();
+}
+
+LazyDatabase abrirConexion() {
+  return LazyDatabase(() async {
+    final dbFolder = await getApplicationDocumentsDirectory();
+    final file = File(p.join(dbFolder.path, 'dbCartTags.db.sqlite'));
+    return NativeDatabase(file);
+  });
+}
+
+@DriftDatabase(tables: [CartTable])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase(NativeDatabase nativeDatabase) : super(abrirConexion());
+
+  @override
+  int get schemaVersion => 1;
+
+  Future<List<CartTableData>> getCart() => select(cartTable).get();
+
+  Future<void> addOrIncrement(CartTableCompanion item, int id) async {
+    final existing = await (select(cartTable)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (existing != null) {
+      await (update(cartTable)..where((t) => t.id.equals(id)))
+          .write(CartTableCompanion(quantity: Value(existing.quantity + 1)));
+    } else {
+      await into(cartTable).insert(item);
+    }
+  }
+
+  Future<int> deleteFromCart(int id) =>
+      (delete(cartTable)..where((t) => t.id.equals(id))).go();
+}
+```
+
+#### 7.1.1 — 2 Pestañas + Detalle (Caso 7)
+`lib/main.dart`, `lib/views/CatalogView.dart` y `lib/views/CartView.dart` son **idénticos al Caso 5.1.1**.
+
+##### `lib/views/DetailView.dart` (Con arreglo `tags`)
+```dart
+import 'package:flutter/material.dart';
+import 'package:drift/native.dart';
+import 'package:drift/drift.dart' as dr;
+import '../api/Product.dart';
+import '../database/database.dart';
+import '../pref/preferences.dart';
+
+class DetailView extends StatefulWidget {
+  final Product product;
+  const DetailView({super.key, required this.product});
+
+  @override
+  State<DetailView> createState() => _DetailViewState();
+}
+
+class _DetailViewState extends State<DetailView> {
+  final db = AppDatabase(NativeDatabase.memory());
+
+  Future<void> _agregarAlCarrito() async {
+    final p = widget.product;
+    await db.addOrIncrement(
+      CartTableCompanion(
+        id: dr.Value(p.id),
+        title: dr.Value(p.title),
+        price: dr.Value(p.price),
+        image: dr.Value(p.image),
+        tags: dr.Value(p.tags.join(', ')),
+        quantity: const dr.Value(1),
+      ),
+      p.id,
+    );
+    final cart = await db.getCart();
+    await Preferences.saveTotalItems(cart.length);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Agregado al carrito')),
+    );
+  }
+
+  @override
+  void dispose() {
+    db.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.product;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Detalle')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(child: Image.network(p.image, height: 180)),
+            const SizedBox(height: 16),
+            Text(p.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text('Precio: \$${p.price.toStringAsFixed(2)}'),
+            Text('Categoría: ${p.category}'),
+            const SizedBox(height: 8),
+            const Text('Tags:', style: TextStyle(fontWeight: FontWeight.bold)),
+            ...p.tags.map((tag) => Text('- $tag')),
+            const SizedBox(height: 10),
+            Text(p.description),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: _agregarAlCarrito,
+              child: const Text('Agregar al carrito'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+#### 7.1.2 — Con Home (Caso 7)
+`lib/views/HomeView.dart` es **idéntico al Caso 5.1.2** (y `home: const HomeView()` en `main.dart`).
+
+### 7.2 Con BLoC (Catálogo con Arreglo)
+Los 3 archivos de `lib/bloc/`, `main.dart` (`7.2.1` con `MainTabs()` / `7.2.2` con `HomeView()`) y `CatalogView.dart` son **idénticos al Caso 5.2**.
+
+---
+
+## Caso 8 (NetStore / Sorpresa): Catálogo + Detalle + Carrito — API Objeto Anidado
+
+**Caso real del examen `NetStore` (`https://fakestoreapi.com/products`):**
+```json
+[
+  {
+    "id": 1,
+    "title": "Fjallraven Backpack",
+    "price": 109.95,
+    "description": "Your perfect pack...",
+    "category": "men's clothing",
+    "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
+    "rating": { "rate": 3.9, "count": 120 }
+  }
+]
+```
+
+### 8.1 Sin BLoC (NetStore)
+
+#### `lib/api/Product.dart`
+```dart
+class Rating {
+  final double rate;
+  final int count;
+
+  Rating({required this.rate, required this.count});
+
+  factory Rating.fromJson(Map<String, dynamic> json) {
+    return Rating(
+      rate: (json['rate'] as num?)?.toDouble() ?? 0.0,
+      count: int.tryParse(json['count'].toString()) ?? 0,
+    );
+  }
+}
+
+class Product {
+  final int id;
+  final String title;
+  final double price;
+  final String description;
+  final String category;
+  final String image;
+  final Rating rating;
+
+  Product({
+    required this.id,
+    required this.title,
+    required this.price,
+    required this.description,
+    required this.category,
+    required this.image,
+    required this.rating,
+  });
+
+  factory Product.fromJson(Map<String, dynamic> json) {
+    return Product(
+      id: int.tryParse(json['id'].toString()) ?? 0,
+      title: json['title'] ?? '',
+      price: (json['price'] as num?)?.toDouble() ?? 0.0,
+      description: json['description'] ?? '',
+      category: json['category'] ?? '',
+      image: json['image'] ?? '',
+      rating: Rating.fromJson(json['rating'] ?? {}),
+    );
+  }
+}
+```
+
+#### `lib/api/Service.dart`
+```dart
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'Product.dart';
+
+class Service {
+  static String URL_BASE = "https://fakestoreapi.com/products";
+
+  static Future<List<Product>> getProducts() async {
+    final response = await http.get(Uri.parse(URL_BASE));
+    if (response.statusCode == 200) {
+      final List list = json.decode(response.body);
+      return list.map((e) => Product.fromJson(e)).toList();
+    }
+    throw Exception("Error en conexion");
+  }
+}
+```
+
+#### `lib/database/database.dart`
+```dart
+import 'dart:io';
+import 'package:drift/drift.dart';
+import 'package:path/path.dart' as p;
+import 'package:drift/native.dart';
+import 'package:path_provider/path_provider.dart';
+
+part 'database.g.dart';
+
+class CartTable extends Table {
+  IntColumn get id => integer().named('id')();
+  TextColumn get title => text().named('title')();
+  RealColumn get price => real().named('price')();
+  TextColumn get image => text().named('image')();
+  RealColumn get rate => real().named('rate')();
+  IntColumn get quantity => integer().named('quantity')();
+}
+
+LazyDatabase abrirConexion() {
+  return LazyDatabase(() async {
+    final dbFolder = await getApplicationDocumentsDirectory();
+    final file = File(p.join(dbFolder.path, 'dbNetStore.db.sqlite'));
+    return NativeDatabase(file);
+  });
+}
+
+@DriftDatabase(tables: [CartTable])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase(NativeDatabase nativeDatabase) : super(abrirConexion());
+
+  @override
+  int get schemaVersion => 1;
+
+  Future<List<CartTableData>> getCart() => select(cartTable).get();
+
+  Future<void> addOrIncrement(CartTableCompanion item, int id) async {
+    final existing = await (select(cartTable)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (existing != null) {
+      await (update(cartTable)..where((t) => t.id.equals(id)))
+          .write(CartTableCompanion(quantity: Value(existing.quantity + 1)));
+    } else {
+      await into(cartTable).insert(item);
+    }
+  }
+
+  Future<int> deleteFromCart(int id) =>
+      (delete(cartTable)..where((t) => t.id.equals(id))).go();
+}
+```
+
+#### 8.1.1 — 2 Pestañas + Detalle (Caso 8)
+`lib/main.dart`, `lib/views/CatalogView.dart` y `lib/views/CartView.dart` son **idénticos al Caso 5.1.1**.
+
+##### `lib/views/DetailView.dart` (Con `rating.rate` y `rating.count`)
+```dart
+import 'package:flutter/material.dart';
+import 'package:drift/native.dart';
+import 'package:drift/drift.dart' as dr;
+import '../api/Product.dart';
+import '../database/database.dart';
+import '../pref/preferences.dart';
+
+class DetailView extends StatefulWidget {
+  final Product product;
+  const DetailView({super.key, required this.product});
+
+  @override
+  State<DetailView> createState() => _DetailViewState();
+}
+
+class _DetailViewState extends State<DetailView> {
+  final db = AppDatabase(NativeDatabase.memory());
+
+  Future<void> _agregarAlCarrito() async {
+    final p = widget.product;
+    await db.addOrIncrement(
+      CartTableCompanion(
+        id: dr.Value(p.id),
+        title: dr.Value(p.title),
+        price: dr.Value(p.price),
+        image: dr.Value(p.image),
+        rate: dr.Value(p.rating.rate),
+        quantity: const dr.Value(1),
+      ),
+      p.id,
+    );
+    final cart = await db.getCart();
+    await Preferences.saveTotalItems(cart.length);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Agregado al carrito')),
+    );
+  }
+
+  @override
+  void dispose() {
+    db.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.product;
+    return Scaffold(
+      appBar: AppBar(title: const Text('Detalle Producto')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(child: Image.network(p.image, height: 180)),
+            const SizedBox(height: 16),
+            Text(p.title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text('Precio: \$${p.price.toStringAsFixed(2)}'),
+            Text('Categoría: ${p.category}'),
+            Text('Rating: ${p.rating.rate} (${p.rating.count} votos)'),
+            const SizedBox(height: 10),
+            Text(p.description),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: _agregarAlCarrito,
+              child: const Text('Agregar al carrito'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+#### 8.1.2 — Con Home (Caso 8)
+`lib/views/HomeView.dart` es **idéntico al Caso 5.1.2** (y `home: const HomeView()` en `main.dart`).
+
+### 8.2 Con BLoC (NetStore)
+Los 3 archivos de `lib/bloc/`, `main.dart` (`8.2.1` con `MainTabs()` / `8.2.2` con `HomeView()`) y `CatalogView.dart` son **idénticos al Caso 5.2**.
 
 ---
 

@@ -3,8 +3,8 @@
 Repositorio de referencia y práctica para el examen final de Aplicaciones para Dispositivos Móviles en Flutter (API REST + Drift SQLite CRUD + SharedPreferences + BLoC).
 
 ## Documentos de Referencia
-- **[GUIA_FLUTTER.md](GUIA_FLUTTER.md):** Hoja de referencia copy-paste organizada por tipo de API (Sin BLoC y Con BLoC, 2 pantallas y 3 pantallas con Home).
-- **[ENUNCIADOS_PRACTICA.md](ENUNCIADOS_PRACTICA.md):** 4 enunciados de práctica con sus JSON respectivos.
+- **[GUIA_FLUTTER.md](GUIA_FLUTTER.md):** Hoja de referencia copy-paste con **8 casos** (Bloque A: Búsqueda Casos 1–4; Bloque B: Catálogo + Detalle + Carrito estilo NetStore Casos 5–8), cada uno con `x.1.1` (2 pantallas), `x.1.2` (con Home) y `x.2` (Con BLoC).
+- **[ENUNCIADOS_PRACTICA.md](ENUNCIADOS_PRACTICA.md):** Enunciados de práctica con sus JSON respectivos.
 
 ## Casos y Carpetas de Solución
 
