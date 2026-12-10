@@ -59,31 +59,40 @@ Ejercicios estilo examen final (110 min cada uno) para practicar los 4 patrones 
 
 ---
 
-## Enunciado 3 — API Objeto con Arreglo Simple (`BookDetailApp`)
+## Enunciado 3 — API Objeto con Arreglo Simple (`RecipeBoxApp`)
 
-**Objetivo:** Desarrollar una app que consulte un libro (o personaje) cuyo JSON contiene un arreglo simple de strings dentro del objeto, muestre la lista de elementos del arreglo y la persista en SQLite como texto unido (`join(', ')`).
+**Objetivo:** Desarrollar una app que consulte una receta por ID desde una API cuyo JSON devuelve un objeto con un arreglo simple de strings (`ingredients`), muestre cada ingrediente del arreglo en pantalla y los guarde en SQLite unidos como texto (`join(', ')`).
 
-**Endpoint real (activo):**
-`https://openlibrary.org/works/OL45804W.json` (o usa el JSON de ejemplo abajo con un mock / endpoint propio)
+**Endpoint real (activo — IDs del 1 al 50):**
+`https://dummyjson.com/recipes/{id}` (ej: `https://dummyjson.com/recipes/1`, `/2`, `/3`, ...)
 
-**JSON de ejemplo:**
+**JSON de respuesta real:**
 ```json
 {
-  "id": 101,
-  "title": "Inception",
-  "director": "Christopher Nolan",
-  "actors": [
-    "Leonardo DiCaprio",
-    "Joseph Gordon-Levitt",
-    "Elliot Page"
+  "id": 1,
+  "name": "Classic Margherita Pizza",
+  "cuisine": "Italian",
+  "difficulty": "Easy",
+  "image": "https://cdn.dummyjson.com/recipe-images/1.webp",
+  "ingredients": [
+    "Pizza dough",
+    "Tomato sauce",
+    "Fresh mozzarella cheese",
+    "Fresh basil leaves",
+    "Olive oil",
+    "Salt and pepper to taste"
+  ],
+  "tags": [
+    "Pizza",
+    "Italian"
   ]
 }
 ```
 
 **Requerimientos:**
-1. **Pantalla `QueryMovie`:** buscar por ID, mostrar `title`, `director` y listar cada elemento del arreglo `actors`. Botón **Grabar** que guarda `actors.join(', ')` en SQLite y actualiza el contador en `SharedPreferences`.
-2. **Pantalla `ListMovie`:** listar las películas guardadas mostrando sus actores, permitir **Editar** los actores mediante `AlertDialog`, **Eliminar** y mostrar el contador de `SharedPreferences`.
-3. **Opcional:** Agregar `HomeView` con 2 botones y/o aplicar **Patrón BLoC**.
+1. **Pantalla `QueryRecipe`:** `TextField` para ingresar ID (1–50), botón **Consultar**, mostrar `name`, `cuisine`, `difficulty`, la imagen (`image`) y listar cada elemento del arreglo `ingredients`. Botón **Grabar** que guarda `ingredients.join(', ')` en SQLite y actualiza el contador en `SharedPreferences`.
+2. **Pantalla `ListRecipe`:** listar las recetas guardadas mostrando sus ingredientes, permitir **Editar** los ingredientes mediante `AlertDialog`, **Eliminar** y mostrar el contador de `SharedPreferences`.
+3. **Reto extra (3.2):** Agregar `HomeView` con 2 botones (o `BottomNavigationBar`) y/o aplicar **Patrón BLoC**.
 
 ---
 
