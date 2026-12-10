@@ -18,6 +18,6 @@ Repositorio de referencia y práctica para el examen final de Aplicaciones para 
 ## Comandos Rápidos
 ```bash
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+flutter packages pub run build_runner build
 flutter clean
 ```

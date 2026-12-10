@@ -56,7 +56,7 @@ dev_dependencies:
 ### Comandos clave
 ```bash
 flutter pub get
-dart run build_runner build --delete-conflicting-outputs
+flutter packages pub run build_runner build
 flutter clean   # Antes de comprimir el .zip de entrega
 ```
 
