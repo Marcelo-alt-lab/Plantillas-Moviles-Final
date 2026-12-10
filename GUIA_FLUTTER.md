@@ -1381,7 +1381,123 @@ class AppDatabase extends _$AppDatabase {
 }
 ```
 
-#### `lib/views/QueryMovie.dart` (Vista Simple — misma navegación con `HomeView` / `MainTabs` del Caso 1)
+#### `lib/main.dart` (Vista Simple 2 pantallas + BottomBar opcional + Opción Home)
+```dart
+import 'package:flutter/material.dart';
+import 'views/QueryMovie.dart';
+import 'views/ListMovie.dart';
+import 'views/HomeView.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: QueryMovie(), // Usar MainTabs() para BottomBar o HomeView() para 3 pantallas
+    );
+  }
+}
+
+// --- Aquí empieza el BottomNavigationBar (2 pantallas) ---
+class MainTabs extends StatefulWidget {
+  const MainTabs({super.key});
+
+  @override
+  State<MainTabs> createState() => _MainTabsState();
+}
+
+class _MainTabsState extends State<MainTabs> {
+  int _index = 0;
+  final _pantallas = const [QueryMovie(), ListMovie()];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pantallas[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Consulta'),
+          BottomNavigationBarItem(icon: Icon(Icons.list), label: 'Guardados'),
+        ],
+      ),
+    );
+  }
+}
+// --- Aquí termina el BottomNavigationBar (2 pantallas) ---
+```
+
+#### `lib/views/HomeView.dart` (3 pantallas)
+```dart
+import 'package:flutter/material.dart';
+import 'QueryMovie.dart';
+import 'ListMovie.dart';
+
+class HomeView extends StatefulWidget {
+  const HomeView({super.key});
+
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  // --- Aquí empieza el estado del BottomNavigationBar ---
+  int _index = 0;
+  // --- Aquí termina el estado del BottomNavigationBar ---
+
+  Widget _homeBody() {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Home')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.network('https://picsum.photos/300/180', height: 180),
+            const SizedBox(height: 20),
+            // --- Aquí empieza la navegación con botones ---
+            ElevatedButton(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QueryMovie())),
+              child: const Text('Consultar'),
+            ),
+            const SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ListMovie())),
+              child: const Text('Guardados'),
+            ),
+            // --- Aquí termina la navegación con botones ---
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // --- Aquí empieza el BottomNavigationBar (3 pantallas) ---
+    final pantallas = [_homeBody(), const QueryMovie(), const ListMovie()];
+    return Scaffold(
+      body: pantallas[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Consulta'),
+          BottomNavigationBarItem(icon: Icon(Icons.list), label: 'Guardados'),
+        ],
+      ),
+    );
+    // --- Aquí termina el BottomNavigationBar (3 pantallas) ---
+  }
+}
+```
+
+#### `lib/views/QueryMovie.dart`
 ```dart
 import 'package:flutter/material.dart';
 import 'package:drift/native.dart';
@@ -1704,7 +1820,123 @@ class AppDatabase extends _$AppDatabase {
 }
 ```
 
-#### `lib/views/QueryUser.dart` (Vista Simple — misma navegación con `HomeView` / `MainTabs` del Caso 1)
+#### `lib/main.dart` (Vista Simple 2 pantallas + BottomBar opcional + Opción Home)
+```dart
+import 'package:flutter/material.dart';
+import 'views/QueryUser.dart';
+import 'views/ListUser.dart';
+import 'views/HomeView.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: QueryUser(), // Usar MainTabs() para BottomBar o HomeView() para 3 pantallas
+    );
+  }
+}
+
+// --- Aquí empieza el BottomNavigationBar (2 pantallas) ---
+class MainTabs extends StatefulWidget {
+  const MainTabs({super.key});
+
+  @override
+  State<MainTabs> createState() => _MainTabsState();
+}
+
+class _MainTabsState extends State<MainTabs> {
+  int _index = 0;
+  final _pantallas = const [QueryUser(), ListUser()];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: _pantallas[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Consulta'),
+          BottomNavigationBarItem(icon: Icon(Icons.list), label: 'Guardados'),
+        ],
+      ),
+    );
+  }
+}
+// --- Aquí termina el BottomNavigationBar (2 pantallas) ---
+```
+
+#### `lib/views/HomeView.dart` (3 pantallas)
+```dart
+import 'package:flutter/material.dart';
+import 'QueryUser.dart';
+import 'ListUser.dart';
+
+class HomeView extends StatefulWidget {
+  const HomeView({super.key});
+
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  // --- Aquí empieza el estado del BottomNavigationBar ---
+  int _index = 0;
+  // --- Aquí termina el estado del BottomNavigationBar ---
+
+  Widget _homeBody() {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Home')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.network('https://picsum.photos/300/180', height: 180),
+            const SizedBox(height: 20),
+            // --- Aquí empieza la navegación con botones ---
+            ElevatedButton(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QueryUser())),
+              child: const Text('Consultar'),
+            ),
+            const SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ListUser())),
+              child: const Text('Guardados'),
+            ),
+            // --- Aquí termina la navegación con botones ---
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // --- Aquí empieza el BottomNavigationBar (3 pantallas) ---
+    final pantallas = [_homeBody(), const QueryUser(), const ListUser()];
+    return Scaffold(
+      body: pantallas[_index],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Consulta'),
+          BottomNavigationBarItem(icon: Icon(Icons.list), label: 'Guardados'),
+        ],
+      ),
+    );
+    // --- Aquí termina el BottomNavigationBar (3 pantallas) ---
+  }
+}
+```
+
+#### `lib/views/QueryUser.dart`
 ```dart
 import 'package:flutter/material.dart';
 import 'package:drift/native.dart';
@@ -1917,4 +2149,10 @@ El patrón BLoC es idéntico al **1.2**, solo cambia `Post` → `User` y en el `
 ## Opcionales / Notas de Estudio
 
 - Ver enunciados de práctica con sus JSON en [ENUNCIADOS_PRACTICA.md](ENUNCIADOS_PRACTICA.md).
+- **Error típico de tipos con `TextEditingController`:** nunca hagas `txtId as String` (da `type 'TextEditingController' is not a subtype of type 'String'`). Para leer el texto siempre usa `txtId.text`, y si tu `Service` recibe un `int`, convierte de forma segura con:
+  ```dart
+  int.tryParse(txtId.text.trim()) ?? 1
+  ```
+- **Error típico con `setState`:** nunca uses flecha `=>` al asignar un `Future` dentro de `setState` (`setState(() => _future = ...)` falla); usa siempre llaves: `setState(() { _future = ...; })`.
+- **Error típico en Flutter 3.50:** no mezcles `package:material_ui/material_ui.dart` en `main.dart` con `package:flutter/material.dart` en las vistas (causa `No MaterialLocalizations found`). Usa `package:flutter/material.dart` en todos los archivos.
 - Si el proyecto está en `D:` y la caché de Pub en `C:`, agrega `kotlin.incremental=false` en `android/gradle.properties`.
