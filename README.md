@@ -8,13 +8,16 @@ Repositorio de referencia y práctica para el examen final de Aplicaciones para 
 
 ## Casos y Carpetas de Solución
 
-| Caso | Tipo de API | Carpeta Solución | Estado |
+| Caso | Tipo de API / Variante | Carpeta Solución | Estado |
 | :--- | :--- | :--- | :--- |
-| **Caso 1** | API Objeto Simple (`Post`: `{id, userId, title, body}`) | [`plantilla/`](plantilla/) | Listo |
-| **Caso 2** | API Lista de Objetos con Imagen (`DrinkyfyApp` / `MealFinderApp`) | [`drinkyfyapp/`](drinkyfyapp/), [`mealfinder/`](mealfinder/) | Listo |
-| **Caso 3** | API Objeto con Arreglo Simple (`RecipeBoxApp` — `ingredients: [...]`) | [`recipeboxapp/`](recipeboxapp/) | Listo |
-| **Caso 4 (Sorpresa — BLoC)** | API Objeto dentro de Objeto (`UserDirectoryApp` — `address`, `company`, 2 vistas + BLoC) | [`userdirectoryapp/`](userdirectoryapp/) | Listo |
-| **Caso 5 (`NetStore` — Caso 8)** | Catálogo Directo + Detalle + Carrito con Cantidad y Total (`fakestoreapi.com/products` con `rating`) | [`netstore/`](netstore/) | Listo |
+| **Caso 1** | Búsqueda — API Objeto Simple (`Post`: `{id, userId, title, body}`) | [`plantilla/`](plantilla/) | Listo |
+| **Caso 2** | Búsqueda — API Lista de Objetos con Imagen (`DrinkyfyApp` / `MealFinderApp`) | [`drinkyfyapp/`](drinkyfyapp/), [`mealfinder/`](mealfinder/) | Listo |
+| **Caso 3** | Búsqueda — API Objeto con Arreglo Simple (`RecipeBoxApp` — `ingredients: [...]`) | [`recipeboxapp/`](recipeboxapp/) | Listo |
+| **Caso 4 (Sorpresa — BLoC)** | Búsqueda — API Objeto dentro de Objeto (`UserDirectoryApp` — `address`, `company`, 2 vistas + BLoC) | [`userdirectoryapp/`](userdirectoryapp/) | Listo |
+| **Caso 5** | Catálogo + Detalle + Carrito — API Objetos Planos (`StoreFlatApp`, 2 vistas sin BLoC) | [`storeflatapp/`](storeflatapp/) | Listo |
+| **Caso 6** | Catálogo + Detalle + Carrito — API Lista Envuelta (`DummyShopApp`, 3 vistas con Home) | [`dummyshopapp/`](dummyshopapp/) | Listo |
+| **Caso 7 (BLoC)** | Catálogo + Detalle + Carrito — API con Arreglo Simple `tags: [...]` (`TagStoreApp`, con BLoC) | [`tagstoreapp/`](tagstoreapp/) | Listo |
+| **Caso 8 (`NetStore` — Sorpresa)** | Catálogo + Detalle + Carrito — API Objeto Anidado `rating` (`fakestoreapi.com/products`) | [`netstore/`](netstore/) | Listo |
 
 ## Comandos Rápidos
 ```bash

@@ -130,7 +130,97 @@ Ejercicios estilo examen final (110 min cada uno) para practicar los 4 patrones 
 
 ---
 
-## Enunciado 5 — Catálogo + Detalle + Carrito con Objeto Anidado (`NetStore` — Caso 8)
+## Enunciado 5 — Catálogo + Detalle + Carrito (Objetos Planos, 2 vistas sin BLoC — `StoreFlatApp`)
+
+**Objetivo:** Desarrollar una tienda de electrónicos que cargue el catálogo directo desde una API que devuelve una lista directa de objetos planos `[ {...} ]`, permita ver el detalle de cada producto, agregarlo al carrito (incrementando `quantity` si ya existe), eliminar del carrito y mostrar el **total a pagar**.
+
+**Endpoint real (activo):**
+`https://fakestoreapi.com/products/category/electronics`
+
+**JSON de respuesta real:**
+```json
+[
+  {
+    "id": 9,
+    "title": "WD 2TB Elements Portable External Hard Drive - USB 3.0",
+    "price": 64,
+    "description": "USB 3.0 and USB 2.0 Compatibility Fast data transfers...",
+    "category": "electronics",
+    "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png"
+  }
+]
+```
+
+**Requerimientos:**
+1. **2 pestañas (`MainTabs`) sin BLoC:** `BottomNavigationBar` con **Productos** y **Carrito**.
+2. **Catálogo (`CatalogView`):** muestra imagen, título y precio; al tocar abre `DetailView`.
+3. **Detalle (`DetailView`):** muestra imagen, título, precio, categoría, descripción y botón **Agregar al carrito** (incrementa `quantity` en Drift si ya existe).
+4. **Carrito (`CartView`):** muestra imagen, título, precio, cantidad, botón eliminar y **Total a pagar** al final.
+
+---
+
+## Enunciado 6 — Catálogo + Detalle + Carrito (Lista Envuelta, 3 vistas con Home — `DummyShopApp`)
+
+**Objetivo:** Desarrollar una tienda con pantalla inicial `HomeView` (3 vistas) que consuma una API cuya lista viene envuelta dentro de la clave `"products"`, muestre catálogo, detalle y carrito persistido en Drift con **total a pagar**.
+
+**Endpoint real (activo):**
+`https://dummyjson.com/products`
+
+**JSON de respuesta real:**
+```json
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Essence Mascara Lash Princess",
+      "price": 9.99,
+      "description": "The Essence Mascara Lash Princess is a popular mascara...",
+      "category": "beauty",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"
+    }
+  ]
+}
+```
+
+**Requerimientos:**
+1. **3 vistas (`HomeView`):** imagen de branding + botones y `BottomNavigationBar` hacia **Home**, **Productos** y **Carrito**.
+2. **Catálogo (`CatalogView`):** parsea `decoded['products']`, muestra `thumbnail`, `title` y `price`, y al tocar abre `DetailView`.
+3. **Detalle (`DetailView`) y Carrito (`CartView`):** agregar/incrementar en Drift, sincronizar `SharedPreferences`, eliminar y mostrar **Total a pagar**.
+
+---
+
+## Enunciado 7 — Catálogo + Detalle + Carrito con Arreglo Simple y BLoC (`TagStoreApp`)
+
+**Objetivo:** Desarrollar una tienda usando **Patrón BLoC** que consuma productos con un arreglo simple de etiquetas (`tags: List<String>`), muestre las etiquetas en la pantalla de detalle y las guarde en el carrito de Drift como texto unido (`tags.join(', ')`).
+
+**Endpoint real (activo):**
+`https://dummyjson.com/products`
+
+**JSON de respuesta real:**
+```json
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Essence Mascara Lash Princess",
+      "price": 9.99,
+      "description": "The Essence Mascara Lash Princess is a popular mascara...",
+      "category": "beauty",
+      "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp",
+      "tags": ["beauty", "mascara"]
+    }
+  ]
+}
+```
+
+**Requerimientos:**
+1. **Patrón BLoC obligatorio:** `ProductBloc` (`LoadProductsEvent`, `ProductLoading`, `ProductLoaded(List<Product>)`, `ProductError`) conectado con `BlocProvider` en `main.dart` y `BlocBuilder` en `CatalogView`.
+2. **Detalle (`DetailView`):** muestra imagen, título, precio, categoría, cada tag de `product.tags` y botón **Agregar al carrito** (guarda `tags.join(', ')` en Drift e incrementa `quantity` si ya existe).
+3. **Carrito (`CartView`):** muestra imagen, título, `tags`, precio, cantidad, botón eliminar y **Total a pagar**.
+
+---
+
+## Enunciado 8 — Catálogo + Detalle + Carrito con Objeto Anidado (`NetStore` — Caso 8)
 
 **Objetivo:** Desarrollar una aplicación de comercio electrónico (`NetStore`) que muestre un catálogo de productos directo desde el API (sin buscador), permita ver el detalle de cada producto incluyendo su `rating` anidado, agregarlo a un carrito persistido en SQLite/Drift (incrementando la cantidad si ya existe), eliminar productos y mostrar el **total a pagar** al final del carrito.
 
