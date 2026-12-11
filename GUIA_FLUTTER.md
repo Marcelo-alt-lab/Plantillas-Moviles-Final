@@ -371,7 +371,8 @@ class _QueryPostState extends State<QueryPost> {
         child: FutureBuilder<Post>(
           future: _futurePost,
           builder: (context, snap) {
-            if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+            if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
+          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
             final post = snap.data!;
             return Column(
               children: [
@@ -479,6 +480,7 @@ class _ListPostState extends State<ListPost> {
       body: FutureBuilder<List<PosteoData>>(
         future: db.getListPost(),
         builder: (context, snap) {
+          if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
           final list = snap.data!;
           return ListView.builder(
@@ -995,7 +997,8 @@ class _SearchViewState extends State<SearchView> {
                 future: _futureItems,
                 builder: (context, snap) {
                   if (_futureItems == null) return const Center(child: Text('Realice una búsqueda'));
-                  if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+                  if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
+          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
                   final items = snap.data!;
                   return ListView.builder(
                     itemCount: items.length,
@@ -1110,7 +1113,8 @@ class _SavedViewState extends State<SavedView> {
             child: FutureBuilder<List<ItemTableData>>(
               future: db.getListItems(),
               builder: (context, snap) {
-                if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+                if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
+          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
                 final list = snap.data!;
                 return ListView.builder(
                   itemCount: list.length,
@@ -1588,7 +1592,8 @@ class _QueryMovieState extends State<QueryMovie> {
         child: FutureBuilder<Movie>(
           future: _futureMovie,
           builder: (context, snap) {
-            if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+            if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
+          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
             final movie = snap.data!;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1698,6 +1703,7 @@ class _ListMovieState extends State<ListMovie> {
       body: FutureBuilder<List<MovieTableData>>(
         future: db.getListMovies(),
         builder: (context, snap) {
+          if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
           final list = snap.data!;
           return ListView.builder(
@@ -2033,7 +2039,8 @@ class _QueryUserState extends State<QueryUser> {
         child: FutureBuilder<User>(
           future: _futureUser,
           builder: (context, snap) {
-            if (!snap.hasData) return const Center(child: CircularProgressIndicator());
+            if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
+          if (!snap.hasData) return const Center(child: CircularProgressIndicator());
             final user = snap.data!;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -2143,6 +2150,7 @@ class _ListUserState extends State<ListUser> {
       body: FutureBuilder<List<UserTableData>>(
         future: db.getListUsers(),
         builder: (context, snap) {
+          if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
           final list = snap.data!;
           return ListView.builder(
@@ -2448,6 +2456,7 @@ class _CatalogViewState extends State<CatalogView> {
       body: FutureBuilder<List<Product>>(
         future: _futureProducts,
         builder: (context, snap) {
+          if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
           final items = snap.data!;
           return ListView.builder(
@@ -2588,6 +2597,7 @@ class _CartViewState extends State<CartView> {
       body: FutureBuilder<List<CartTableData>>(
         future: db.getCart(),
         builder: (context, snap) {
+          if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
           final list = snap.data!;
           final totalPagar = list.fold<double>(0.0, (sum, e) => sum + (e.price * e.quantity));
@@ -3303,4 +3313,10 @@ Los 3 archivos de `lib/bloc/`, `main.dart` (`8.2.1` con `MainTabs()` / `8.2.2` c
   ```
 - **Error típico con `setState`:** nunca uses flecha `=>` al asignar un `Future` dentro de `setState` (`setState(() => _future = ...)` falla); usa siempre llaves: `setState(() { _future = ...; })`.
 - **Error típico en Flutter 3.50:** no mezcles `package:material_ui/material_ui.dart` en `main.dart` con `package:flutter/material.dart` en las vistas (causa `No MaterialLocalizations found`). Usa `package:flutter/material.dart` en todos los archivos.
+- **Error típico con `double` en JSON (`price`, `rate`):** si la API devuelve un entero (`10` o `3`), asignarlo directo a `double` crashea (`type 'int' is not a subtype of type 'double'`). Usa siempre:
+  ```dart
+  (json['price'] as num?)?.toDouble() ?? 0.0
+  ```
+- **Error típico de `CircularProgressIndicator` infinito:** pon siempre `if (snap.hasError) return Center(child: Text('Error: ${snap.error}'));` **antes** de `if (!snap.hasData)` en tus `FutureBuilder`, y no olvides `super.initState();` dentro de `initState()`.
+- **Error típico de sintaxis en clases:** las declaraciones `class` en Dart NO llevan paréntesis (`class MainTabs extends StatefulWidget`, nunca `class MainTabs()`).
 - Si el proyecto está en `D:` y la caché de Pub en `C:`, agrega `kotlin.incremental=false` en `android/gradle.properties`.

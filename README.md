@@ -13,7 +13,8 @@ Repositorio de referencia y práctica para el examen final de Aplicaciones para 
 | **Caso 1** | API Objeto Simple (`Post`: `{id, userId, title, body}`) | [`plantilla/`](plantilla/) | Listo |
 | **Caso 2** | API Lista de Objetos con Imagen (`DrinkyfyApp` / `MealFinderApp`) | [`drinkyfyapp/`](drinkyfyapp/), [`mealfinder/`](mealfinder/) | Listo |
 | **Caso 3** | API Objeto con Arreglo Simple (`RecipeBoxApp` — `ingredients: [...]`) | [`recipeboxapp/`](recipeboxapp/) | Listo |
-| **Caso 4 (Sorpresa)** | API Objeto dentro de Objeto (`address: {street, city}`) | *(Pendiente)* | Por practicar |
+| **Caso 4 (Sorpresa — BLoC)** | API Objeto dentro de Objeto (`UserDirectoryApp` — `address`, `company`, 2 vistas + BLoC) | [`userdirectoryapp/`](userdirectoryapp/) | Listo |
+| **Caso 5 (`NetStore` — Caso 8)** | Catálogo Directo + Detalle + Carrito con Cantidad y Total (`fakestoreapi.com/products` con `rating`) | [`netstore/`](netstore/) | Listo |
 
 ## Comandos Rápidos
 ```bash

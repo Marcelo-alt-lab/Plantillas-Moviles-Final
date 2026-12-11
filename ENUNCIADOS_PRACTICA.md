@@ -127,3 +127,37 @@ Ejercicios estilo examen final (110 min cada uno) para practicar los 4 patrones 
 2. **Pantalla `QueryUser`:** `TextField` para ID (1–10), botón **Consultar**, mostrar `name`, `email`, `address.street`, `address.city`, botón **Grabar** (guarda en Drift aplanando `street` y `city` + actualiza `SharedPreferences`).
 3. **Pantalla `ListUser`:** lista de usuarios guardados con su dirección completa, botón **Editar** ciudad (modal), botón **Eliminar** y total de `SharedPreferences`.
 4. **Reto extra (4.2):** Implementar `HomeView` (3 pantallas) + **Patrón BLoC** para la consulta.
+
+---
+
+## Enunciado 5 — Catálogo + Detalle + Carrito con Objeto Anidado (`NetStore` — Caso 8)
+
+**Objetivo:** Desarrollar una aplicación de comercio electrónico (`NetStore`) que muestre un catálogo de productos directo desde el API (sin buscador), permita ver el detalle de cada producto incluyendo su `rating` anidado, agregarlo a un carrito persistido en SQLite/Drift (incrementando la cantidad si ya existe), eliminar productos y mostrar el **total a pagar** al final del carrito.
+
+**Endpoint real (activo):**
+`https://fakestoreapi.com/products`
+
+**JSON de respuesta real:**
+```json
+[
+  {
+    "id": 1,
+    "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
+    "price": 109.95,
+    "description": "Your perfect pack for everyday use...",
+    "category": "men's clothing",
+    "image": "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png",
+    "rating": {
+      "rate": 3.9,
+      "count": 120
+    }
+  }
+]
+```
+
+**Requerimientos:**
+1. **Vista inicial (`MainTabs`):** `BottomNavigationBar` con 2 pestañas: **Productos** y **Carrito** (opcional: `HomeView` de 3 vistas).
+2. **Productos (`Catalogo`):** carga todos los productos del API mostrando imagen, título y precio. Al tocar un producto navega a `Detalle`.
+3. **Detalle (`Detalle`):** muestra imagen, nombre, precio, descripción, categoría y rating (`rate` y `count`), más botón **Agregar al carrito** (si ya existe en SQLite, incrementa la cantidad).
+4. **Carrito (`Carrito`):** muestra imagen, nombre, precio, cantidad, botón **Eliminar** y al final el **Total a pagar** (`sum(price * count)`).
+5. **Persistencia:** Drift / SQLite + `SharedPreferences`.
